@@ -11,13 +11,10 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;direction:rtl;he
 .hdr{background:#fff;border-radius:12px;padding:10px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);flex-shrink:0}
 .hdr h1{font-size:15px;font-weight:600;color:#111;flex:1}
 .bdg{background:#e1f5ee;color:#0F6E56;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
-.btn{padding:6px 12px;font-size:12px;border:1px solid #ddd;border-radius:8px;cursor:pointer;background:#fff;color:#333;font-weight:500;transition:.15s}
-.btn:hover{background:#f5f5f5}
+.btn{padding:6px 12px;font-size:12px;border:1px solid #ddd;border-radius:8px;cursor:pointer;background:#fff;color:#333;font-weight:500}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .grn{background:#1D9E75;color:#fff;border-color:#1D9E75}
-.grn:hover{background:#0F6E56}
 .prp{background:#eeecfe;color:#5046b5;border-color:#c4bef8}
-.prp:hover{background:#ddd9fd}
 .grid{display:grid;grid-template-columns:270px 1fr 320px;gap:10px;flex:1;min-height:0}
 .pnl{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column}
 .pnl-h{padding:10px 12px;border-bottom:1px solid #f0f0f0;flex-shrink:0}
@@ -27,12 +24,12 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;direction:rtl;he
 .srch{width:100%;padding:6px 10px;font-size:12px;border:1px solid #eee;border-radius:8px;direction:rtl;outline:none}
 .srch:focus{border-color:#1D9E75}
 .clist{flex:1;overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:4px}
-.ccard{padding:9px 10px;border:1px solid #eee;border-radius:8px;cursor:pointer;transition:.15s}
+.ccard{padding:9px 10px;border:1px solid #eee;border-radius:8px;cursor:pointer}
 .ccard:hover{border-color:#1D9E75;background:#f9fffe}
 .ccard.sel{border-color:#1D9E75;background:#f0faf6;border-width:1.5px}
 .cnm{font-size:12px;font-weight:600;color:#111;margin-bottom:2px}
 .clst{font-size:11px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cph{font-size:10px;color:#bbb;margin-top:1px}
+.cph{font-size:10px;color:#bbb}
 .chat{display:flex;flex-direction:column;height:100%}
 .chat-h{padding:10px 14px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:8px;flex-shrink:0}
 .avtr{width:32px;height:32px;border-radius:50%;background:#1D9E75;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:12px;flex-shrink:0}
@@ -42,271 +39,280 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;direction:rtl;he
 .out{background:#dcf8c6;align-self:flex-end;border-radius:10px 0 10px 10px}
 .mtime{font-size:10px;color:#999;margin-top:2px;text-align:left}
 .msnd{font-size:10px;color:#1D9E75;margin-bottom:1px;font-weight:600}
-.bot-area{border-top:1px solid #f0f0f0;padding:10px 14px;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
-.lbl{font-size:11px;color:#888;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:5px}
-.snum{width:16px;height:16px;border-radius:50%;background:#1D9E75;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center}
-textarea{width:100%;padding:8px 10px;font-size:12px;border:1px solid #eee;border-radius:8px;resize:none;font-family:inherit;direction:rtl;outline:none}
-textarea:focus{border-color:#1D9E75}
-.acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.st{font-size:11px;padding:6px 10px;border-radius:6px;margin-top:4px}
-.st-ok{background:#e1f5ee;color:#0F6E56}
-.st-err{background:#fce8e8;color:#c0392b}
-.st-ld{background:#f0f0f0;color:#666}
-.empty{flex:1;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:13px;text-align:center}
-.spin{display:inline-block;width:13px;height:13px;border:2px solid #ddd;border-top-color:#1D9E75;border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}
-@keyframes sp{to{transform:rotate(360deg)}}
 .sum-pnl{display:flex;flex-direction:column;height:100%}
 .sum-h{padding:10px 14px;border-bottom:1px solid #f0f0f0;flex-shrink:0;font-size:13px;font-weight:600;color:#111}
 .sum-body{flex:1;overflow-y:auto;padding:12px 14px;font-size:12px;color:#333;line-height:1.8}
 .sum-empty{color:#bbb;text-align:center;padding:30px 10px;font-size:12px;line-height:1.8}
 .stitle{font-size:11px;font-weight:700;color:#1D9E75;border-bottom:1px solid #e8f8f2;padding-bottom:3px;margin:10px 0 5px}
 .rep-sec{border-top:1px solid #f0f0f0;padding:10px 14px;flex-shrink:0}
-.dvd{border:none;border-top:1px solid #f0f0f0;margin:4px 0}
+.acts{display:flex;gap:6px;margin-top:6px}
+.st{font-size:11px;padding:6px 10px;border-radius:6px;margin-top:4px}
+.st-ok{background:#e1f5ee;color:#0F6E56}
+.st-err{background:#fce8e8;color:#c0392b}
+.st-ld{background:#f0f0f0;color:#666}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:13px}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid #ddd;border-top-color:#1D9E75;border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hdr">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="#1D9E75"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.06L2 22l5.09-1.35C8.47 21.52 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.64 13.41c-.2.56-1.18 1.07-1.62 1.13-.44.06-.85.22-2.88-.6-2.44-1-3.97-3.47-4.09-3.63-.12-.17-.98-1.3-.98-2.48s.62-1.76.86-2c.24-.24.52-.3.69-.3h.5c.16 0 .38-.06.59.45l.84 2.05c.07.17.12.37.01.57l-.31.48-.44.53c-.14.15-.28.31-.12.6.17.3.74 1.22 1.59 1.97 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07l.84-1c.17-.2.34-.15.57-.06l2.03.95c.24.11.4.17.46.27.06.1.06.56-.14 1.12z"/></svg>
-    <h1>&#x635;&#x646;&#x62f;&#x648;&#x642; WATI + &#x643;&#x644;&#x648;&#x62f;</h1>
-    <span class="bdg" id="bdg">&#x62c;&#x627;&#x631;&#x64a;...</span>
-    <button class="btn" onclick="loadC()">&#x21bb; &#x62a;&#x62d;&#x62f;&#x64a;&#x62b;</button>
-  </div>
-  <div class="grid">
-    <div class="pnl">
-      <div class="pnl-h">
-        <div class="tabs">
-          <button class="tab on" onclick="setTab('all',this)">&#x627;&#x644;&#x643;&#x644;</button>
-          <button class="tab" onclick="setTab('VALID',this)">&#x646;&#x634;&#x637;&#x64a;&#x646;</button>
-        </div>
-        <input class="srch" id="srch" type="text" placeholder="&#x628;&#x62d;&#x62b; &#x628;&#x627;&#x633;&#x645; &#x623;&#x648; &#x631;&#x642;&#x645;..." oninput="doSearch(this.value)">
-      </div>
-      <div class="clist" id="clist"><div style="text-align:center;padding:30px;color:#bbb"><span class="spin"></span><br><br>&#x62c;&#x627;&#x631;&#x64a;...</div></div>
-    </div>
-    <div class="pnl">
-      <div class="chat" id="chatArea">
-        <div class="empty">&#x2190; &#x627;&#x62e;&#x62a;&#x631; &#x639;&#x645;&#x64a;&#x644; &#x645;&#x646; &#x627;&#x644;&#x642;&#x627;&#x626;&#x645;&#x629;</div>
-      </div>
-    </div>
-    <div class="pnl">
-      <div class="sum-pnl">
-        <div class="sum-h">&#x1f9e0; &#x645;&#x644;&#x62e;&#x635; &#x643;&#x644;&#x648;&#x62f; + &#x627;&#x644;&#x631;&#x62f;</div>
-        <div class="sum-body" id="sumBody"><div class="sum-empty">&#x627;&#x62e;&#x62a;&#x631; &#x639;&#x645;&#x64a;&#x644;<br>&#x648;&#x643;&#x644;&#x648;&#x62f; &#x647;&#x64a;&#x644;&#x62e;&#x635; &#x627;&#x644;&#x634;&#x627;&#x62a; &#x62a;&#x644;&#x642;&#x627;&#x626;&#x64a;&#x64b;&#x627;</div></div>
-        <div class="rep-sec" id="repSec" style="display:none">
-          <div class="lbl"><div class="snum">1</div> &#x627;&#x643;&#x62a;&#x628; &#x641;&#x643;&#x631;&#x629; &#x631;&#x62f;&#x643;</div>
-          <textarea id="idea" rows="2" placeholder="&#x645;&#x62b;&#x627;&#x644;: &#x642;&#x648;&#x644;&#x647; &#x627;&#x644;&#x62f;&#x628;&#x644;&#x648;&#x645;&#x629; &#x628;&#x62a;&#x628;&#x62f;&#x623; &#x627;&#x644;&#x623;&#x62d;&#x62f;..."></textarea>
-          <div class="acts">
-            <button class="btn prp" id="genBtn" onclick="genReply()" style="flex:1">&#x2728; &#x635;&#x64a;&#x63a; &#x627;&#x644;&#x631;&#x62f;</button>
-            <button class="btn" onclick="refSum()" title="&#x62a;&#x62d;&#x62f;&#x64a;&#x62b; &#x627;&#x644;&#x645;&#x644;&#x62e;&#x635;">&#x21bb;</button>
-          </div>
-          <div id="draftSec" style="display:none;margin-top:8px">
-            <hr class="dvd">
-            <div class="lbl"><div class="snum">2</div> &#x639;&#x62f;&#x651;&#x644; &#x627;&#x644;&#x631;&#x62f; &#x62b;&#x645; &#x627;&#x628;&#x639;&#x62a;</div>
-            <textarea id="draft" rows="3" style="border-color:#b8e6cc;background:#f8fff8"></textarea>
-            <div class="acts" style="margin-top:6px">
-              <button class="btn grn" onclick="sendIt()" style="flex:1">&#x2191; &#x625;&#x631;&#x633;&#x627;&#x644;</button>
-              <button class="btn" onclick="genReply()" style="font-size:11px" title="&#x635;&#x64a;&#x63a; &#x62a;&#x627;&#x646;&#x64a;">&#x21bb;</button>
-              <button class="btn" onclick="document.getElementById('draftSec').style.display='none'" style="font-size:11px;color:#c0392b">&#x2715;</button>
-            </div>
-            <div id="sendSt"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="hdr">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="#1D9E75"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.06L2 22l5.09-1.35C8.47 21.52 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.64 13.41c-.2.56-1.18 1.07-1.62 1.13-.44.06-.85.22-2.88-.6-2.44-1-3.97-3.47-4.09-3.63-.12-.17-.98-1.3-.98-2.48s.62-1.76.86-2c.24-.24.52-.3.69-.3h.5c.16 0 .38-.06.59.45l.84 2.05c.07.17.12.37.01.57l-.31.48-.44.53c-.14.15-.28.31-.12.6.17.3.74 1.22 1.59 1.97 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07l.84-1c.17-.2.34-.15.57-.06l2.03.95c.24.11.4.17.46.27.06.1.06.56-.14 1.12z"/></svg>
+<h1>صندوق WATI + كلود</h1>
+<span class="bdg" id="bdg">جاري...</span>
+<button class="btn" onclick="loadC()">↻ تحديث</button>
+</div>
+<div class="grid">
+<div class="pnl">
+<div class="pnl-h">
+<div class="tabs">
+<button class="tab on" onclick="setTab('all',this)">الكل</button>
+<button class="tab" onclick="setTab('VALID',this)">نشطين</button>
+</div>
+<input class="srch" type="text" placeholder="بحث باسم أو رقم..." oninput="doSearch(this.value)">
+</div>
+<div class="clist" id="clist"><div style="text-align:center;padding:30px;color:#bbb"><span class="spin"></span><br><br>جاري...</div></div>
+</div>
+<div class="pnl">
+<div class="chat" id="chatArea"><div class="empty">← اختر عميل من القائمة</div></div>
+</div>
+<div class="pnl">
+<div class="sum-pnl">
+<div class="sum-h">🧠 ملخص كلود + الرد</div>
+<div class="sum-body" id="sumBody"><div class="sum-empty">اختر عميل<br>وكلود هيلخص الشات تلقائياً</div></div>
+<div class="rep-sec" id="repSec" style="display:none">
+<div style="font-size:11px;color:#888;font-weight:600;margin-bottom:4px">✍ اكتب فكرة ردك</div>
+<textarea id="idea" rows="2" style="width:100%;padding:8px;font-size:12px;border:1px solid #eee;border-radius:8px;resize:none;font-family:inherit;direction:rtl;outline:none" placeholder="مثال: قوله الدبلومة بتبدأ الأحد..."></textarea>
+<div class="acts">
+<button class="btn prp" id="genBtn" onclick="genReply()" style="flex:1">✨ صيغ الرد</button>
+<button class="btn" onclick="refSum()" title="تحديث">↻</button>
+</div>
+<div id="draftSec" style="display:none;margin-top:8px;border-top:1px solid #f0f0f0;padding-top:8px">
+<div style="font-size:11px;color:#0F6E56;font-weight:600;margin-bottom:5px">✅ عدّل ثم ابعت</div>
+<textarea id="draft" rows="3" style="width:100%;padding:8px;font-size:12px;border:1px solid #b8e6cc;border-radius:8px;resize:none;background:#f8fff8;font-family:inherit;direction:rtl;outline:none"></textarea>
+<div class="acts" style="margin-top:6px">
+<button class="btn grn" onclick="sendIt()" style="flex:1">↑ إرسال</button>
+<button class="btn" onclick="genReply()" style="font-size:11px">↻</button>
+<button class="btn" onclick="document.getElementById('draftSec').style.display='none'" style="font-size:11px;color:#c0392b">✕</button>
+</div>
+<div id="sendSt"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div>
 <script>
-const WB='https://live-mt-server.wati.io/435098/api/v1';
-const WT='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFiZGVsa2FkZXIucmV5YWRAbmlxYXQuY29tIiwibmFtZWlkIjoiYWJkZWxrYWRlci5yZXlhZEBuaXFhdC5jb20iLCJlbWFpbCI6ImFiZGVsa2FkZXIucmV5YWRAbmlxYXQuY29tIiwiYXV0aF90aW1lIjoiMDUvMTAvMjAyNiAxMjoyMDoxOSIsInRlbmFudF9pZCI6IjQzNTA5OCIsImRiX25hbWUiOiJtdC1wcm9kLVRlbmFudHMiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBRE1JTklTVFJBVE9SIiwiZXhwIjoyNTM0MDIzMDA4MDAsImlzcyI6IkNsYXJlX0FJIiwiYXVkIjoiQ2xhcmVfQUkifQ.BVBfKs-j5J-7ZLGb2LHFz92KvXLcCLK3hUsJsHHtBPU';
-const WH={'Authorization':'Bearer '+WT,'Content-Type':'application/json'};
-const CK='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';
-let all=[],fil=[],sel=null,tab='all',q='',msgs=[];
+var WB='https://live-mt-server.wati.io/435098/api/v1';
+var WT='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFiZGVsa2FkZXIucmV5YWRAbmlxYXQuY29tIiwibmFtZWlkIjoiYWJkZWxrYWRlci5yZXlhZEBuaXFhdC5jb20iLCJlbWFpbCI6ImFiZGVsa2FkZXIucmV5YWRAbmlxYXQuY29tIiwiYXV0aF90aW1lIjoiMDUvMTAvMjAyNiAxMjoyMDoxOSIsInRlbmFudF9pZCI6IjQzNTA5OCIsImRiX25hbWUiOiJtdC1wcm9kLVRlbmFudHMiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBRE1JTklTVFJBVE9SIiwiZXhwIjoyNTM0MDIzMDA4MDAsImlzcyI6IkNsYXJlX0FJIiwiYXVkIjoiQ2xhcmVfQUkifQ.BVBfKs-j5J-7ZLGb2LHFz92KvXLcCLK3hUsJsHHtBPU';
+var WH={'Authorization':'Bearer '+WT,'Content-Type':'application/json'};
+var CK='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';
+var all=[],fil=[],sel=null,tab='all',q='',msgs=[];
 
-async function ai(prompt){
-  const r=await fetch('https://api.anthropic.com/v1/messages',{
+async function ai(p){
+  var r=await fetch('https://api.anthropic.com/v1/messages',{
     method:'POST',
     headers:{'Content-Type':'application/json','x-api-key':CK,'anthropic-version':'2023-06-01','anthropic-dangerous-request-passthrough':'true'},
-    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:700,messages:[{role:'user',content:prompt}]})
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:700,messages:[{role:'user',content:p}]})
   });
-  const d=await r.json();
+  var d=await r.json();
   if(d.error)throw new Error(d.error.message);
-  return d.content?.[0]?.text?.trim()||'';
+  return d.content[0].text.trim();
 }
 
 async function loadC(){
-  document.getElementById('clist').innerHTML='<div style="text-align:center;padding:30px;color:#bbb"><span class="spin"></span><br><br>&#x62c;&#x627;&#x631;&#x64a;...</div>';
+  document.getElementById('clist').innerHTML='<div style="text-align:center;padding:30px;color:#bbb"><span class="spin"></span><br><br>جاري...</div>';
   try{
-    const r=await fetch(WB+'/getContacts?pageSize=100&pageNumber=1',{headers:WH});
-    const d=await r.json();
+    var r=await fetch(WB+'/getContacts?pageSize=100&pageNumber=1',{headers:WH});
+    var d=await r.json();
     all=d.contact_list||d.contacts||d.items||[];
     filt();
   }catch(e){
-    document.getElementById('clist').innerHTML='<div style="text-align:center;padding:20px;color:#c0392b">&#x62e;&#x637;&#x623;: '+e.message+'</div>';
+    document.getElementById('clist').innerHTML='<div style="text-align:center;padding:20px;color:#c0392b">خطأ: '+e.message+'</div>';
   }
 }
 
 function filt(){
-  let data=all;
-  if(tab==='VALID') data=data.filter(c=>c.contactStatus==='VALID');
+  var data=all;
+  if(tab==='VALID') data=data.filter(function(c){return c.contactStatus==='VALID';});
   if(q){
-    const ql=q.toLowerCase().replace(/s/g,'');
-    data=data.filter(c=>{
-      const nm=(c.fullName||c.firstName||'').toLowerCase();
-      const ph=(c.wAId||c.phone||'').replace(/s/g,'');
-      return nm.includes(ql)||ph.includes(ql)||ph.includes(q.replace(/s/g,''));
+    var ql=q.toLowerCase().replace(/\s/g,'');
+    data=data.filter(function(c){
+      var nm=(c.fullName||c.firstName||'').toLowerCase();
+      var ph=(c.wAId||c.phone||'').replace(/\s/g,'');
+      return nm.indexOf(ql)>-1||ph.indexOf(ql)>-1;
     });
   }
   fil=data;
-  document.getElementById('bdg').textContent=fil.length+' &#x639;&#x645;&#x64a;&#x644;';
+  document.getElementById('bdg').textContent=fil.length+' عميل';
   renderL();
 }
 
 function renderL(){
-  if(!fil.length){document.getElementById('clist').innerHTML='<div style="text-align:center;padding:20px;color:#bbb">&#x644;&#x627; &#x62a;&#x648;&#x62c;&#x62f; &#x646;&#x62a;&#x627;&#x626;&#x62c;</div>';return;}
-  document.getElementById('clist').innerHTML=fil.map((c,i)=>{
-    const nm=c.fullName||c.firstName||c.name||'&#x639;&#x645;&#x64a;&#x644;';
-    const ph=c.wAId||c.phone||'';
-    const last=c.lastMessage||'';
-    const isSel=sel&&sel.wAId===ph;
-    return `<div class="ccard${isSel?' sel':''}" onclick="pick(${i})">
-      <div class="cnm">${nm}</div>
-      <div class="clst">${last||'&#x2014;'}</div>
-      <div class="cph">${ph}</div>
-    </div>`;
-  }).join('');
+  if(!fil.length){
+    document.getElementById('clist').innerHTML='<div style="text-align:center;padding:20px;color:#bbb">لا توجد نتائج</div>';
+    return;
+  }
+  var html='';
+  for(var i=0;i<fil.length;i++){
+    var c=fil[i];
+    var nm=c.fullName||c.firstName||c.name||'عميل';
+    var ph=c.wAId||c.phone||'—';
+    var last=c.lastMessage||'—';
+    var isSel=sel&&sel.wAId===c.wAId;
+    html+='<div class="ccard'+(isSel?' sel':'')+'" onclick="pick('+(i)+')">'+
+      '<div class="cnm">'+nm+'</div>'+
+      '<div class="clst">'+last+'</div>'+
+      '<div class="cph">'+ph+'</div>'+
+      '</div>';
+  }
+  document.getElementById('clist').innerHTML=html;
 }
 
-function setTab(t,el){tab=t;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));el.classList.add('on');filt();}
+function setTab(t,el){
+  tab=t;
+  var tabs=document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++) tabs[i].classList.remove('on');
+  el.classList.add('on');
+  filt();
+}
+
 function doSearch(v){q=v;filt();}
 
 async function pick(i){
   sel=fil[i];filt();
-  const nm=sel.fullName||sel.firstName||'&#x639;&#x645;&#x64a;&#x644;';
-  const ph=sel.wAId||sel.phone||'';
-  const ini=nm.split(' ').map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
-  document.getElementById('chatArea').innerHTML=`
-    <div class="chat-h">
-      <div class="avtr">${ini}</div>
-      <div style="flex:1">
-        <div style="font-size:14px;font-weight:600;color:#111">${nm}</div>
-        <div style="font-size:11px;color:#888">${ph}</div>
-      </div>
-      <button class="btn" onclick="loadM('${ph}')" style="font-size:11px;padding:4px 8px">&#x21bb;</button>
-    </div>
-    <div class="msgs" id="msgs"><div style="text-align:center;padding:20px;color:#999"><span class="spin"></span></div></div>
-    <div class="bot-area">
-      <div style="font-size:11px;color:#888">&#x634;&#x627;&#x647;&#x62f; &#x627;&#x644;&#x645;&#x644;&#x62e;&#x635; &#x639;&#x644;&#x649; &#x627;&#x644;&#x64a;&#x645;&#x64a;&#x646; &#x648;&#x627;&#x643;&#x62a;&#x628; &#x641;&#x643;&#x631;&#x629; &#x631;&#x62f;&#x643;</div>
-    </div>`;
+  var nm=sel.fullName||sel.firstName||'عميل';
+  var ph=sel.wAId||sel.phone||'—';
+  var ini=nm.split(' ').map(function(w){return w[0]||''}).slice(0,2).join('').toUpperCase();
+  document.getElementById('chatArea').innerHTML=
+    '<div class="chat-h">'+
+    '<div class="avtr">'+ini+'</div>'+
+    '<div style="flex:1"><div style="font-size:14px;font-weight:600;color:#111">'+nm+'</div>'+
+    '<div style="font-size:11px;color:#888">'+ph+'</div></div>'+
+    '<button class="btn" onclick="loadM(\''+(ph)+'\')" style="font-size:11px;padding:4px 8px">↻</button>'+
+    '</div>'+
+    '<div class="msgs" id="msgs"><div style="text-align:center;padding:20px;color:#999"><span class="spin"></span></div></div>';
   document.getElementById('repSec').style.display='block';
   document.getElementById('draftSec').style.display='none';
   document.getElementById('idea').value='';
-  document.getElementById('sumBody').innerHTML='<div style="text-align:center;padding:20px;color:#888"><span class="spin"></span><br><br>&#x643;&#x644;&#x648;&#x62f; &#x628;&#x64a;&#x62d;&#x644;&#x644;...</div>';
+  document.getElementById('sumBody').innerHTML='<div style="text-align:center;padding:20px;color:#888"><span class="spin"></span><br><br>كلود بيحلل...</div>';
   await loadM(ph);
   await sumChat(nm);
 }
 
 async function loadM(ph){
-  const m=document.getElementById('msgs');
+  var m=document.getElementById('msgs');
   if(!m)return;
   try{
-    const r=await fetch(WB+'/getMessages/'+ph+'?pageSize=30&pageNumber=1',{headers:WH});
-    const d=await r.json();
-    msgs=d.messages?.items||d.messages||d.items||[];
-    if(!msgs.length){m.innerHTML='<div style="text-align:center;padding:20px;color:#999">&#x644;&#x627; &#x62a;&#x648;&#x62c;&#x62f; &#x631;&#x633;&#x627;&#x626;&#x644;</div>';return;}
-    m.innerHTML=msgs.slice(-15).map(msg=>{
-      const isO=msg.owner===true||msg.type==='outgoing'||msg.fromMe===true;
-      const txt=msg.text||msg.body||msg.message||'(&#x645;&#x631;&#x641;&#x642;)';
-      const op=msg.operatorName||'';
-      const ts=msg.timestamp||msg.created||'';
-      let t='';
-      if(ts){const n=parseInt(ts);const dt=new Date(n>1e10?n:n*1000);t=dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}
-      return `<div class="msg ${isO?'out':'in'}">${isO&&op?'<div class="msnd">'+op+'</div>':''}${txt}<div class="mtime">${t}</div></div>`;
-    }).join('');
+    var r=await fetch(WB+'/getMessages/'+ph+'?pageSize=30&pageNumber=1',{headers:WH});
+    var d=await r.json();
+    msgs=d.messages&&d.messages.items?d.messages.items:(d.messages||d.items||[]);
+    if(!msgs.length){
+      m.innerHTML='<div style="text-align:center;padding:20px;color:#999">لا توجد رسائل</div>';
+      return;
+    }
+    var sl=msgs.slice(-15);
+    var html='';
+    for(var i=0;i<sl.length;i++){
+      var msg=sl[i];
+      var isO=msg.owner===true||msg.type==='outgoing'||msg.fromMe===true;
+      var txt=msg.text||msg.body||msg.message||'(مرفق)';
+      var op=msg.operatorName||'';
+      var ts=msg.timestamp||msg.created||'';
+      var t='';
+      if(ts){
+        var n=parseInt(ts);
+        var dt=new Date(n>1e10?n:n*1000);
+        t=dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+      }
+      html+='<div class="msg '+(isO?'out':'in')+'">'+
+        (isO&&op?'<div class="msnd">'+op+'</div>':'')+
+        txt+'<div class="mtime">'+t+'</div></div>';
+    }
+    m.innerHTML=html;
     m.scrollTop=m.scrollHeight;
-  }catch(e){if(m)m.innerHTML='<div style="text-align:center;color:#c0392b">&#x62e;&#x637;&#x623;: '+e.message+'</div>';}
+  }catch(e){
+    if(m)m.innerHTML='<div style="text-align:center;color:#c0392b">خطأ: '+e.message+'</div>';
+  }
 }
 
-function chatTxt(nm,lim=20){
-  return msgs.slice(-lim).map(m=>{
-    const isO=m.owner===true||m.type==='outgoing'||m.fromMe===true;
-    const txt=m.text||m.body||m.message||'';
-    const op=m.operatorName||'&#x627;&#x644;&#x641;&#x631;&#x64a;&#x642;';
-    const ts=m.timestamp||m.created||'';
-    let t='';
-    if(ts){const n=parseInt(ts);const dt=new Date(n>1e10?n:n*1000);t=dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}
-    return '['+t+'] '+(isO?op+' (&#x646;&#x62d;&#x646;)':nm+' (&#x639;&#x645;&#x64a;&#x644;)')+': '+txt;
-  }).join('
-');
+function chatTxt(nm,lim){
+  lim=lim||20;
+  var sl=msgs.slice(-lim);
+  var lines=[];
+  for(var i=0;i<sl.length;i++){
+    var m=sl[i];
+    var isO=m.owner===true||m.type==='outgoing'||m.fromMe===true;
+    var txt=m.text||m.body||m.message||'';
+    var op=m.operatorName||'الفريق';
+    var ts=m.timestamp||m.created||'';
+    var t='';
+    if(ts){
+      var n=parseInt(ts);
+      var dt=new Date(n>1e10?n:n*1000);
+      t=dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+    }
+    lines.push('['+t+'] '+(isO?op+' (نحن)':nm+' (عميل)')+': '+txt);
+  }
+  return lines.join('\n');
 }
 
 async function sumChat(nm){
-  if(!msgs.length){document.getElementById('sumBody').innerHTML='<div class="sum-empty">&#x644;&#x627; &#x62a;&#x648;&#x62c;&#x62f; &#x631;&#x633;&#x627;&#x626;&#x644;</div>';return;}
+  if(!msgs.length){
+    document.getElementById('sumBody').innerHTML='<div class="sum-empty">لا توجد رسائل</div>';
+    return;
+  }
   try{
-    const s=await ai('&#x623;&#x646;&#x62a; &#x645;&#x633;&#x627;&#x639;&#x62f; &#x641;&#x631;&#x64a;&#x642; &#x645;&#x628;&#x64a;&#x639;&#x627;&#x62a; NIQAT &#x644;&#x644;&#x62f;&#x628;&#x644;&#x648;&#x645;&#x627;&#x62a; &#x627;&#x644;&#x647;&#x646;&#x62f;&#x633;&#x64a;&#x629;.
-
-&#x627;&#x644;&#x645;&#x62d;&#x627;&#x62f;&#x62b;&#x629; &#x645;&#x639; "'+nm+'":
-'+chatTxt(nm)+'
-
-&#x642;&#x62f;&#x645; &#x62a;&#x62d;&#x644;&#x64a;&#x644;&#x627;&#x64b; &#x645;&#x648;&#x62c;&#x632;&#x627;&#x64b; &#x628;&#x627;&#x644;&#x639;&#x631;&#x628;&#x64a;&#x629;:
-**&#x645;&#x644;&#x62e;&#x635; &#x627;&#x644;&#x634;&#x627;&#x62a;:**
-**&#x627;&#x647;&#x62a;&#x645;&#x627;&#x645; &#x627;&#x644;&#x639;&#x645;&#x64a;&#x644;:**
-**&#x622;&#x62e;&#x631; &#x633;&#x624;&#x627;&#x644;:**
-**&#x62d;&#x627;&#x644;&#x629; &#x627;&#x644;&#x639;&#x645;&#x64a;&#x644;:** (&#x645;&#x647;&#x62a;&#x645; / &#x645;&#x62a;&#x631;&#x62f;&#x62f; / &#x64a;&#x62d;&#x62a;&#x627;&#x62c; &#x645;&#x639;&#x644;&#x648;&#x645;&#x627;&#x62a;)
-**&#x646;&#x642;&#x627;&#x637; &#x644;&#x644;&#x631;&#x62f;:**');
-    document.getElementById('sumBody').innerHTML=s.replace(/**(.*?)**/g,'<div class="stitle">$1</div>').replace(/
-/g,'<br>');
+    var s=await ai('أنت مساعد فريق NIQAT للدبلومات الهندسية.\n\nالمحادثة مع "'+nm+'":\n'+chatTxt(nm)+'\n\nقدم تحليلاً موجزاً بالعربية:\n**ملخص الشات:**\n**اهتمام العميل:**\n**آخر سؤال:**\n**حالة العميل:** (مهتم / متردد / يحتاج معلومات)\n**نقاط للرد:**');
+    document.getElementById('sumBody').innerHTML=s.replace(/\*\*(.*?)\*\*/g,'<div class="stitle">$1</div>').replace(/\n/g,'<br>');
   }catch(e){
-    document.getElementById('sumBody').innerHTML='<div class="sum-empty" style="color:#c0392b">&#x62e;&#x637;&#x623;: '+e.message+'</div>';
+    document.getElementById('sumBody').innerHTML='<div class="sum-empty" style="color:#c0392b">خطأ: '+e.message+'</div>';
   }
 }
 
 async function refSum(){
   if(!sel)return;
-  document.getElementById('sumBody').innerHTML='<div style="text-align:center;padding:20px;color:#888"><span class="spin"></span><br><br>&#x62c;&#x627;&#x631;&#x64a;...</div>';
-  await sumChat(sel.fullName||sel.firstName||'&#x639;&#x645;&#x64a;&#x644;');
+  document.getElementById('sumBody').innerHTML='<div style="text-align:center;padding:20px;color:#888"><span class="spin"></span><br><br>جاري...</div>';
+  await sumChat(sel.fullName||sel.firstName||'عميل');
 }
 
 async function genReply(){
-  const idea=document.getElementById('idea')?.value?.trim();
-  if(!idea){alert('&#x627;&#x643;&#x62a;&#x628; &#x641;&#x643;&#x631;&#x629; &#x627;&#x644;&#x631;&#x62f; &#x623;&#x648;&#x644;&#x627;&#x64b;');return;}
-  const nm=sel?.fullName||sel?.firstName||'&#x639;&#x645;&#x64a;&#x644;';
-  const btn=document.getElementById('genBtn');
-  btn.textContent='&#x29d7;...';btn.disabled=true;
+  var idea=document.getElementById('idea').value.trim();
+  if(!idea){alert('اكتب فكرة الرد أولاً');return;}
+  var nm=sel?sel.fullName||sel.firstName||'عميل':'عميل';
+  var btn=document.getElementById('genBtn');
+  btn.textContent='⧗...';btn.disabled=true;
   try{
-    const rep=await ai('&#x623;&#x646;&#x62a; &#x645;&#x633;&#x627;&#x639;&#x62f; NIQAT.
-&#x627;&#x644;&#x645;&#x62d;&#x627;&#x62f;&#x62b;&#x629; &#x645;&#x639; "'+nm+'":
-'+chatTxt(nm,10)+'
-
-&#x641;&#x643;&#x631;&#x629; &#x627;&#x644;&#x631;&#x62f;: "'+idea+'"
-
-&#x627;&#x643;&#x62a;&#x628; &#x631;&#x62f;&#x627;&#x64b; &#x627;&#x62d;&#x62a;&#x631;&#x627;&#x641;&#x64a;&#x627;&#x64b; &#x628;&#x627;&#x644;&#x639;&#x631;&#x628;&#x64a;&#x629; &#x641;&#x642;&#x637; &#x628;&#x62f;&#x648;&#x646; &#x634;&#x631;&#x62d;.');
+    var rep=await ai('أنت مساعد NIQAT.\nالمحادثة مع "'+nm+'":\n'+chatTxt(nm,10)+'\n\nفكرة الرد: "'+idea+'"\n\nاكتب رداً احترافياً بالعربية فقط.');
     if(rep){
       document.getElementById('draftSec').style.display='block';
       document.getElementById('draft').value=rep;
       document.getElementById('sendSt').innerHTML='';
-      document.getElementById('draft').focus();
     }
-  }catch(e){alert('&#x62e;&#x637;&#x623;: '+e.message);}
-  btn.textContent='&#x2728; &#x635;&#x64a;&#x63a; &#x627;&#x644;&#x631;&#x62f;';btn.disabled=false;
+  }catch(e){alert('خطأ: '+e.message);}
+  btn.textContent='✨ صيغ الرد';btn.disabled=false;
 }
 
 async function sendIt(){
-  const txt=document.getElementById('draft')?.value?.trim();
+  var txt=document.getElementById('draft').value.trim();
   if(!txt)return;
-  const ph=sel?.wAId||sel?.phone||'';
-  document.getElementById('sendSt').innerHTML='<div class="st st-ld">&#x62c;&#x627;&#x631;&#x64a; &#x627;&#x644;&#x625;&#x631;&#x633;&#x627;&#x644;...</div>';
+  var ph=sel?sel.wAId||sel.phone||'':''; 
+  document.getElementById('sendSt').innerHTML='<div class="st st-ld">جاري الإرسال...</div>';
   try{
-    const r=await fetch(WB+'/sendSessionMessage/'+ph,{method:'POST',headers:WH,body:JSON.stringify({messageText:txt})});
-    const d=await r.json();
+    var r=await fetch(WB+'/sendSessionMessage/'+ph,{method:'POST',headers:WH,body:JSON.stringify({messageText:txt})});
+    var d=await r.json();
     if(r.ok&&(d.result===true||d.id||d.messageId||d.result==='success')){
-      document.getElementById('sendSt').innerHTML='<div class="st st-ok">&#x2713; &#x62a;&#x645; &#x627;&#x644;&#x625;&#x631;&#x633;&#x627;&#x644;</div>';
+      document.getElementById('sendSt').innerHTML='<div class="st st-ok">✓ تم الإرسال</div>';
       document.getElementById('idea').value='';
       document.getElementById('draftSec').style.display='none';
-      setTimeout(()=>loadM(ph),1200);
+      setTimeout(function(){loadM(ph);},1200);
     }else{
-      document.getElementById('sendSt').innerHTML='<div class="st st-err">&#x641;&#x634;&#x644;: '+(d.message||d.error||JSON.stringify(d))+'</div>';
+      document.getElementById('sendSt').innerHTML='<div class="st st-err">فشل: '+(d.message||d.error||JSON.stringify(d))+'</div>';
     }
-  }catch(e){document.getElementById('sendSt').innerHTML='<div class="st st-err">&#x62e;&#x637;&#x623;: '+e.message+'</div>';}
+  }catch(e){
+    document.getElementById('sendSt').innerHTML='<div class="st st-err">خطأ: '+e.message+'</div>';
+  }
 }
 
 loadC();
