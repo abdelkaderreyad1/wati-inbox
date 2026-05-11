@@ -3,335 +3,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>صندوق WATI + كلود</title>
+<title>WATI + Claude</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; direction: rtl; height: 100vh; overflow: hidden; }
-.container { max-width: 1300px; margin: 0 auto; padding: 12px; height: 100vh; display: flex; flex-direction: column; gap: 12px; }
-.header { background: #fff; border-radius: 12px; padding: 12px 20px; display: flex; align-items: center; gap: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); flex-shrink: 0; }
-.header h1 { font-size: 16px; font-weight: 600; color: #111; flex: 1; }
-.badge { background: #e1f5ee; color: #0F6E56; font-size: 12px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
-.btn { padding: 6px 12px; font-size: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; background: #fff; color: #333; font-weight: 500; transition: all 0.15s; }
-.btn:hover { background: #f5f5f5; }
-.btn-green { background: #1D9E75; color: #fff; border-color: #1D9E75; }
-.btn-green:hover { background: #0F6E56; }
-.btn-blue { background: #e8f4fd; color: #1a6fa8; border-color: #a8d4f0; }
-.btn-blue:hover { background: #d0e8f8; }
-.layout { display: grid; grid-template-columns: 260px 1fr 310px; gap: 12px; flex: 1; min-height: 0; }
-.panel { background: #fff; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); overflow: hidden; display: flex; flex-direction: column; }
-.panel-head { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; flex-shrink: 0; }
-.tabs { display: flex; gap: 6px; margin-bottom: 8px; }
-.tab { padding: 4px 10px; font-size: 11px; border: 1px solid #ddd; border-radius: 20px; cursor: pointer; background: #fff; color: #666; }
-.tab.on { background: #1D9E75; color: #fff; border-color: #1D9E75; }
-.search { width: 100%; padding: 6px 10px; font-size: 12px; border: 1px solid #eee; border-radius: 8px; direction: rtl; outline: none; }
-.search:focus { border-color: #1D9E75; }
-.conv-list { flex: 1; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
-.conv-card { padding: 9px 10px; border: 1px solid #eee; border-radius: 8px; cursor: pointer; transition: all 0.15s; }
-.conv-card:hover { border-color: #1D9E75; background: #f9fffe; }
-.conv-card.sel { border-color: #1D9E75; background: #f0faf6; border-width: 1.5px; }
-.conv-name { font-size: 12px; font-weight: 600; color: #111; margin-bottom: 2px; }
-.conv-last { font-size: 11px; color: #999; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.conv-phone { font-size: 10px; color: #bbb; margin-top: 1px; }
-.chat-area { display: flex; flex-direction: column; height: 100%; }
-.chat-head { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.chat-avatar { width: 32px; height: 32px; border-radius: 50%; background: #1D9E75; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 12px; flex-shrink: 0; }
-.chat-name { font-size: 14px; font-weight: 600; color: #111; }
-.chat-phone-sm { font-size: 11px; color: #888; }
-.messages { flex: 1; overflow-y: auto; padding: 12px; background: #e5ddd5; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
-.msg { padding: 7px 11px; border-radius: 10px; max-width: 80%; font-size: 12px; line-height: 1.5; word-break: break-word; }
-.msg-in { background: #fff; color: #111; align-self: flex-start; border-radius: 0 10px 10px 10px; }
-.msg-out { background: #dcf8c6; color: #111; align-self: flex-end; border-radius: 10px 0 10px 10px; }
-.msg-time { font-size: 10px; color: #999; margin-top: 2px; text-align: left; }
-.msg-sender { font-size: 10px; color: #1D9E75; margin-bottom: 1px; font-weight: 600; }
-.bottom { border-top: 1px solid #f0f0f0; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
-.step-label { font-size: 11px; color: #888; font-weight: 600; display: flex; align-items: center; gap: 5px; margin-bottom: 5px; }
-.step-num { width: 16px; height: 16px; border-radius: 50%; background: #1D9E75; color: #fff; font-size: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-textarea { width: 100%; padding: 8px 10px; font-size: 12px; border: 1px solid #eee; border-radius: 8px; resize: none; font-family: inherit; direction: rtl; outline: none; }
-textarea:focus { border-color: #1D9E75; }
-.divider { border: none; border-top: 1px solid #f0f0f0; }
-.status { font-size: 11px; padding: 6px 10px; border-radius: 6px; margin-top: 4px; }
-.st-ok { background: #e1f5ee; color: #0F6E56; }
-.st-err { background: #fce8e8; color: #c0392b; }
-.st-load { background: #f0f0f0; color: #666; }
-.empty-chat { flex: 1; display: flex; align-items: center; justify-content: center; color: #bbb; font-size: 13px; text-align: center; }
-.spin { display: inline-block; width: 13px; height: 13px; border: 2px solid #ddd; border-top-color: #1D9E75; border-radius: 50%; animation: sp 0.8s linear infinite; vertical-align: middle; }
-@keyframes sp { to { transform: rotate(360deg); } }
-
-/* Summary panel */
-.summary-panel { display: flex; flex-direction: column; height: 100%; }
-.summary-head { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; flex-shrink: 0; }
-.summary-title { font-size: 13px; font-weight: 600; color: #111; margin-bottom: 8px; }
-.claude-btn { width: 100%; padding: 10px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border: none; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.15s; }
-.claude-btn:hover { opacity: 0.9; }
-.claude-btn:disabled { opacity: 0.5; }
-.summary-body { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
-.instruction-card { background: #f8f9ff; border: 1px solid #e0e4ff; border-radius: 10px; padding: 12px; font-size: 12px; color: #444; line-height: 1.7; }
-.instruction-card .step { display: flex; gap: 8px; margin-bottom: 6px; align-items: flex-start; }
-.instruction-card .step:last-child { margin-bottom: 0; }
-.instruction-card .num { background: #667eea; color: #fff; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; margin-top: 1px; }
-.copy-box { background: #f8fff8; border: 1px solid #b8e6cc; border-radius: 10px; padding: 10px; }
-.copy-box-title { font-size: 11px; font-weight: 600; color: #0F6E56; margin-bottom: 6px; }
-.copy-text { font-size: 11px; color: #333; line-height: 1.6; max-height: 120px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; }
-.copy-actions { display: flex; gap: 6px; margin-top: 8px; }
-.reply-input-area { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 10px; }
-.reply-input-title { font-size: 11px; font-weight: 600; color: #333; margin-bottom: 6px; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;direction:rtl;height:100vh;overflow:hidden}
+.wrap{max-width:1350px;margin:0 auto;padding:10px;height:100vh;display:flex;flex-direction:column;gap:10px}
+.hdr{background:#fff;border-radius:12px;padding:10px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);flex-shrink:0}
+.hdr h1{font-size:15px;font-weight:600;color:#111;flex:1}
+.bdg{background:#e1f5ee;color:#0F6E56;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+.btn{padding:6px 12px;font-size:12px;border:1px solid #ddd;border-radius:8px;cursor:pointer;background:#fff;color:#333;font-weight:500;transition:.15s}
+.btn:hover{background:#f5f5f5}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grn{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.grn:hover{background:#0F6E56}
+.prp{background:#eeecfe;color:#5046b5;border-color:#c4bef8}
+.prp:hover{background:#ddd9fd}
+.grid{display:grid;grid-template-columns:270px 1fr 320px;gap:10px;flex:1;min-height:0}
+.pnl{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column}
+.pnl-h{padding:10px 12px;border-bottom:1px solid #f0f0f0;flex-shrink:0}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tab{padding:4px 10px;font-size:11px;border:1px solid #ddd;border-radius:20px;cursor:pointer;background:#fff;color:#666}
+.tab.on{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.srch{width:100%;padding:6px 10px;font-size:12px;border:1px solid #eee;border-radius:8px;direction:rtl;outline:none}
+.srch:focus{border-color:#1D9E75}
+.clist{flex:1;overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:4px}
+.ccard{padding:9px 10px;border:1px solid #eee;border-radius:8px;cursor:pointer;transition:.15s}
+.ccard:hover{border-color:#1D9E75;background:#f9fffe}
+.ccard.sel{border-color:#1D9E75;background:#f0faf6;border-width:1.5px}
+.cnm{font-size:12px;font-weight:600;color:#111;margin-bottom:2px}
+.clst{font-size:11px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cph{font-size:10px;color:#bbb;margin-top:1px}
+.chat{display:flex;flex-direction:column;height:100%}
+.chat-h{padding:10px 14px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.avtr{width:32px;height:32px;border-radius:50%;background:#1D9E75;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:12px;flex-shrink:0}
+.msgs{flex:1;overflow-y:auto;padding:12px;background:#e5ddd5;display:flex;flex-direction:column;gap:6px;min-height:0}
+.msg{padding:7px 11px;border-radius:10px;max-width:80%;font-size:12px;line-height:1.5;word-break:break-word}
+.in{background:#fff;align-self:flex-start;border-radius:0 10px 10px 10px}
+.out{background:#dcf8c6;align-self:flex-end;border-radius:10px 0 10px 10px}
+.mtime{font-size:10px;color:#999;margin-top:2px;text-align:left}
+.msnd{font-size:10px;color:#1D9E75;margin-bottom:1px;font-weight:600}
+.bot-area{border-top:1px solid #f0f0f0;padding:10px 14px;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.lbl{font-size:11px;color:#888;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+.snum{width:16px;height:16px;border-radius:50%;background:#1D9E75;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center}
+textarea{width:100%;padding:8px 10px;font-size:12px;border:1px solid #eee;border-radius:8px;resize:none;font-family:inherit;direction:rtl;outline:none}
+textarea:focus{border-color:#1D9E75}
+.acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.st{font-size:11px;padding:6px 10px;border-radius:6px;margin-top:4px}
+.st-ok{background:#e1f5ee;color:#0F6E56}
+.st-err{background:#fce8e8;color:#c0392b}
+.st-ld{background:#f0f0f0;color:#666}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:13px;text-align:center}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid #ddd;border-top-color:#1D9E75;border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sum-pnl{display:flex;flex-direction:column;height:100%}
+.sum-h{padding:10px 14px;border-bottom:1px solid #f0f0f0;flex-shrink:0;font-size:13px;font-weight:600;color:#111}
+.sum-body{flex:1;overflow-y:auto;padding:12px 14px;font-size:12px;color:#333;line-height:1.8}
+.sum-empty{color:#bbb;text-align:center;padding:30px 10px;font-size:12px;line-height:1.8}
+.stitle{font-size:11px;font-weight:700;color:#1D9E75;border-bottom:1px solid #e8f8f2;padding-bottom:3px;margin:10px 0 5px}
+.rep-sec{border-top:1px solid #f0f0f0;padding:10px 14px;flex-shrink:0}
+.dvd{border:none;border-top:1px solid #f0f0f0;margin:4px 0}
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="header">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="#1D9E75"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.06L2 22l5.09-1.35C8.47 21.52 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.64 13.41c-.2.56-1.18 1.07-1.62 1.13-.44.06-.85.22-2.88-.6-2.44-1-3.97-3.47-4.09-3.63-.12-.17-.98-1.3-.98-2.48s.62-1.76.86-2c.24-.24.52-.3.69-.3h.5c.16 0 .38-.06.59.45l.84 2.05c.07.17.12.37.01.57l-.31.48-.44.53c-.14.15-.28.31-.12.6.17.3.74 1.22 1.59 1.97 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07l.84-1c.17-.2.34-.15.57-.06l2.03.95c.24.11.4.17.46.27.06.1.06.56-.14 1.12z"/></svg>
-    <h1>صندوق WATI + كلود</h1>
-    <span class="badge" id="badge">جاري التحميل...</span>
-    <button class="btn" onclick="loadContacts()">↻ تحديث</button>
+<div class="wrap">
+  <div class="hdr">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#1D9E75"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.06L2 22l5.09-1.35C8.47 21.52 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.64 13.41c-.2.56-1.18 1.07-1.62 1.13-.44.06-.85.22-2.88-.6-2.44-1-3.97-3.47-4.09-3.63-.12-.17-.98-1.3-.98-2.48s.62-1.76.86-2c.24-.24.52-.3.69-.3h.5c.16 0 .38-.06.59.45l.84 2.05c.07.17.12.37.01.57l-.31.48-.44.53c-.14.15-.28.31-.12.6.17.3.74 1.22 1.59 1.97 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07l.84-1c.17-.2.34-.15.57-.06l2.03.95c.24.11.4.17.46.27.06.1.06.56-.14 1.12z"/></svg>
+    <h1>&#x635;&#x646;&#x62f;&#x648;&#x642; WATI + &#x643;&#x644;&#x648;&#x62f;</h1>
+    <span class="bdg" id="bdg">&#x62c;&#x627;&#x631;&#x64a;...</span>
+    <button class="btn" onclick="loadC()">&#x21bb; &#x62a;&#x62d;&#x62f;&#x64a;&#x62b;</button>
   </div>
-
-  <div class="layout">
-    <!-- قائمة العملاء -->
-    <div class="panel">
-      <div class="panel-head">
+  <div class="grid">
+    <div class="pnl">
+      <div class="pnl-h">
         <div class="tabs">
-          <button class="tab on" onclick="setTab('all',this)">الكل</button>
-          <button class="tab" onclick="setTab('VALID',this)">نشطين</button>
+          <button class="tab on" onclick="setTab('all',this)">&#x627;&#x644;&#x643;&#x644;</button>
+          <button class="tab" onclick="setTab('VALID',this)">&#x646;&#x634;&#x637;&#x64a;&#x646;</button>
         </div>
-        <input class="search" type="text" placeholder="بحث باسم أو رقم..." oninput="doSearch(this.value)">
+        <input class="srch" id="srch" type="text" placeholder="&#x628;&#x62d;&#x62b; &#x628;&#x627;&#x633;&#x645; &#x623;&#x648; &#x631;&#x642;&#x645;..." oninput="doSearch(this.value)">
       </div>
-      <div class="conv-list" id="convList">
-        <div style="text-align:center;padding:30px;color:#bbb"><span class="spin"></span><br><br>جاري التحميل...</div>
+      <div class="clist" id="clist"><div style="text-align:center;padding:30px;color:#bbb"><span class="spin"></span><br><br>&#x62c;&#x627;&#x631;&#x64a;...</div></div>
+    </div>
+    <div class="pnl">
+      <div class="chat" id="chatArea">
+        <div class="empty">&#x2190; &#x627;&#x62e;&#x62a;&#x631; &#x639;&#x645;&#x64a;&#x644; &#x645;&#x646; &#x627;&#x644;&#x642;&#x627;&#x626;&#x645;&#x629;</div>
       </div>
     </div>
-
-    <!-- الشات -->
-    <div class="panel">
-      <div class="chat-area" id="chatArea">
-        <div class="empty-chat">← اختر عميل من القائمة</div>
-      </div>
-    </div>
-
-    <!-- لوحة كلود -->
-    <div class="panel">
-      <div class="summary-panel">
-        <div class="summary-head">
-          <div class="summary-title">🧠 كلود — ملخص + رد</div>
-          <button class="claude-btn" id="claudeBtn" onclick="sendToClaudeTab()" disabled>
-            📋 انسخ الشات وافتح كلود
-          </button>
-        </div>
-        <div class="summary-body" id="summaryBody">
-          <div class="instruction-card">
-            <div class="step"><div class="num">1</div><div>اختار عميل من القائمة</div></div>
-            <div class="step"><div class="num">2</div><div>اضغط "انسخ الشات وافتح كلود"</div></div>
-            <div class="step"><div class="num">3</div><div>كلود هيلخص الشات ويساعدك في الرد</div></div>
-            <div class="step"><div class="num">4</div><div>انسخ الرد من كلود وحطه في خانة الرد</div></div>
-            <div class="step"><div class="num">5</div><div>اضغط إرسال ✓</div></div>
+    <div class="pnl">
+      <div class="sum-pnl">
+        <div class="sum-h">&#x1f9e0; &#x645;&#x644;&#x62e;&#x635; &#x643;&#x644;&#x648;&#x62f; + &#x627;&#x644;&#x631;&#x62f;</div>
+        <div class="sum-body" id="sumBody"><div class="sum-empty">&#x627;&#x62e;&#x62a;&#x631; &#x639;&#x645;&#x64a;&#x644;<br>&#x648;&#x643;&#x644;&#x648;&#x62f; &#x647;&#x64a;&#x644;&#x62e;&#x635; &#x627;&#x644;&#x634;&#x627;&#x62a; &#x62a;&#x644;&#x642;&#x627;&#x626;&#x64a;&#x64b;&#x627;</div></div>
+        <div class="rep-sec" id="repSec" style="display:none">
+          <div class="lbl"><div class="snum">1</div> &#x627;&#x643;&#x62a;&#x628; &#x641;&#x643;&#x631;&#x629; &#x631;&#x62f;&#x643;</div>
+          <textarea id="idea" rows="2" placeholder="&#x645;&#x62b;&#x627;&#x644;: &#x642;&#x648;&#x644;&#x647; &#x627;&#x644;&#x62f;&#x628;&#x644;&#x648;&#x645;&#x629; &#x628;&#x62a;&#x628;&#x62f;&#x623; &#x627;&#x644;&#x623;&#x62d;&#x62f;..."></textarea>
+          <div class="acts">
+            <button class="btn prp" id="genBtn" onclick="genReply()" style="flex:1">&#x2728; &#x635;&#x64a;&#x63a; &#x627;&#x644;&#x631;&#x62f;</button>
+            <button class="btn" onclick="refSum()" title="&#x62a;&#x62d;&#x62f;&#x64a;&#x62b; &#x627;&#x644;&#x645;&#x644;&#x62e;&#x635;">&#x21bb;</button>
           </div>
-        </div>
-        <!-- خانة الرد -->
-        <div style="padding:10px 14px;border-top:1px solid #f0f0f0;flex-shrink:0" id="replySection" style="display:none">
-          <div class="reply-input-area">
-            <div class="reply-input-title">الرد على العميل:</div>
-            <textarea id="finalReply" rows="3" placeholder="الصق الرد من كلود هنا أو اكتبه..."></textarea>
-            <div style="display:flex;gap:6px;margin-top:6px">
-              <button class="btn btn-green" onclick="sendFinal()" style="flex:1">↑ إرسال</button>
-              <button class="btn" onclick="document.getElementById('finalReply').value=''" style="color:#c0392b">✕</button>
+          <div id="draftSec" style="display:none;margin-top:8px">
+            <hr class="dvd">
+            <div class="lbl"><div class="snum">2</div> &#x639;&#x62f;&#x651;&#x644; &#x627;&#x644;&#x631;&#x62f; &#x62b;&#x645; &#x627;&#x628;&#x639;&#x62a;</div>
+            <textarea id="draft" rows="3" style="border-color:#b8e6cc;background:#f8fff8"></textarea>
+            <div class="acts" style="margin-top:6px">
+              <button class="btn grn" onclick="sendIt()" style="flex:1">&#x2191; &#x625;&#x631;&#x633;&#x627;&#x644;</button>
+              <button class="btn" onclick="genReply()" style="font-size:11px" title="&#x635;&#x64a;&#x63a; &#x62a;&#x627;&#x646;&#x64a;">&#x21bb;</button>
+              <button class="btn" onclick="document.getElementById('draftSec').style.display='none'" style="font-size:11px;color:#c0392b">&#x2715;</button>
             </div>
-            <div id="sendStatus"></div>
+            <div id="sendSt"></div>
           </div>
         </div>
       </div>
     </div>
   </div>
 </div>
-
 <script>
-const BASE = 'https://live-mt-server.wati.io/435098/api/v1';
-const TK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFiZGVsa2FkZXIucmV5YWRAbmlxYXQuY29tIiwibmFtZWlkIjoiYWJkZWxrYWRlci5yZXlhZEBuaXFhdC5jb20iLCJlbWFpbCI6ImFiZGVsa2FkZXIucmV5YWRAbmlxYXQuY29tIiwiYXV0aF90aW1lIjoiMDUvMTAvMjAyNiAxMjoyMDoxOSIsInRlbmFudF9pZCI6IjQzNTA5OCIsImRiX25hbWUiOiJtdC1wcm9kLVRlbmFudHMiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBRE1JTklTVFJBVE9SIiwiZXhwIjoyNTM0MDIzMDA4MDAsImlzcyI6IkNsYXJlX0FJIiwiYXVkIjoiQ2xhcmVfQUkifQ.BVBfKs-j5J-7ZLGb2LHFz92KvXLcCLK3hUsJsHHtBPU';
-const H = { 'Authorization': 'Bearer ' + TK, 'Content-Type': 'application/json' };
+const WB='https://live-mt-server.wati.io/435098/api/v1';
+const WT='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFiZGVsa2FkZXIucmV5YWRAbmlxYXQuY29tIiwibmFtZWlkIjoiYWJkZWxrYWRlci5yZXlhZEBuaXFhdC5jb20iLCJlbWFpbCI6ImFiZGVsa2FkZXIucmV5YWRAbmlxYXQuY29tIiwiYXV0aF90aW1lIjoiMDUvMTAvMjAyNiAxMjoyMDoxOSIsInRlbmFudF9pZCI6IjQzNTA5OCIsImRiX25hbWUiOiJtdC1wcm9kLVRlbmFudHMiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBRE1JTklTVFJBVE9SIiwiZXhwIjoyNTM0MDIzMDA4MDAsImlzcyI6IkNsYXJlX0FJIiwiYXVkIjoiQ2xhcmVfQUkifQ.BVBfKs-j5J-7ZLGb2LHFz92KvXLcCLK3hUsJsHHtBPU';
+const WH={'Authorization':'Bearer '+WT,'Content-Type':'application/json'};
+const CK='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';
+let all=[],fil=[],sel=null,tab='all',q='',msgs=[];
 
-let allC = [], filtered = [], sel = null, curTab = 'all', searchQ = '', curMsgs = [];
+async function ai(prompt){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-api-key':CK,'anthropic-version':'2023-06-01','anthropic-dangerous-request-passthrough':'true'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:700,messages:[{role:'user',content:prompt}]})
+  });
+  const d=await r.json();
+  if(d.error)throw new Error(d.error.message);
+  return d.content?.[0]?.text?.trim()||'';
+}
 
-async function loadContacts() {
-  document.getElementById('convList').innerHTML = '<div style="text-align:center;padding:30px;color:#bbb"><span class="spin"></span><br><br>جاري التحميل...</div>';
-  try {
-    const r = await fetch(`${BASE}/getContacts?pageSize=100&pageNumber=1`, { headers: H });
-    const d = await r.json();
-    allC = d.contact_list || d.contacts || d.items || [];
-    applyFilter();
-  } catch(e) {
-    document.getElementById('convList').innerHTML = `<div style="text-align:center;padding:20px;color:#c0392b">خطأ: ${e.message}</div>`;
+async function loadC(){
+  document.getElementById('clist').innerHTML='<div style="text-align:center;padding:30px;color:#bbb"><span class="spin"></span><br><br>&#x62c;&#x627;&#x631;&#x64a;...</div>';
+  try{
+    const r=await fetch(WB+'/getContacts?pageSize=100&pageNumber=1',{headers:WH});
+    const d=await r.json();
+    all=d.contact_list||d.contacts||d.items||[];
+    filt();
+  }catch(e){
+    document.getElementById('clist').innerHTML='<div style="text-align:center;padding:20px;color:#c0392b">&#x62e;&#x637;&#x623;: '+e.message+'</div>';
   }
 }
 
-function applyFilter() {
-  let data = allC;
-  if (curTab === 'VALID') data = data.filter(c => c.contactStatus === 'VALID');
-  if (searchQ) data = data.filter(c => {
-    const nm = (c.fullName || c.firstName || '').toLowerCase();
-    const ph = c.wAId || c.phone || '';
-    return nm.includes(searchQ.toLowerCase()) || ph.includes(searchQ);
-  });
-  filtered = data;
-  document.getElementById('badge').textContent = filtered.length + ' جهة اتصال';
-  renderList();
+function filt(){
+  let data=all;
+  if(tab==='VALID') data=data.filter(c=>c.contactStatus==='VALID');
+  if(q){
+    const ql=q.toLowerCase().replace(/s/g,'');
+    data=data.filter(c=>{
+      const nm=(c.fullName||c.firstName||'').toLowerCase();
+      const ph=(c.wAId||c.phone||'').replace(/s/g,'');
+      return nm.includes(ql)||ph.includes(ql)||ph.includes(q.replace(/s/g,''));
+    });
+  }
+  fil=data;
+  document.getElementById('bdg').textContent=fil.length+' &#x639;&#x645;&#x64a;&#x644;';
+  renderL();
 }
 
-function renderList() {
-  if (!filtered.length) { document.getElementById('convList').innerHTML = '<div style="text-align:center;padding:20px;color:#bbb">لا توجد نتائج</div>'; return; }
-  document.getElementById('convList').innerHTML = filtered.map((c, i) => {
-    const nm = c.fullName || c.firstName || c.name || 'عميل';
-    const ph = c.wAId || c.phone || '';
-    const last = c.lastMessage || '';
-    const isSel = sel && sel.wAId === ph;
-    return `<div class="conv-card${isSel ? ' sel' : ''}" onclick="selectContact(${i})">
-      <div class="conv-name">${nm}</div>
-      <div class="conv-last">${last || '—'}</div>
-      <div class="conv-phone">${ph}</div>
+function renderL(){
+  if(!fil.length){document.getElementById('clist').innerHTML='<div style="text-align:center;padding:20px;color:#bbb">&#x644;&#x627; &#x62a;&#x648;&#x62c;&#x62f; &#x646;&#x62a;&#x627;&#x626;&#x62c;</div>';return;}
+  document.getElementById('clist').innerHTML=fil.map((c,i)=>{
+    const nm=c.fullName||c.firstName||c.name||'&#x639;&#x645;&#x64a;&#x644;';
+    const ph=c.wAId||c.phone||'';
+    const last=c.lastMessage||'';
+    const isSel=sel&&sel.wAId===ph;
+    return `<div class="ccard${isSel?' sel':''}" onclick="pick(${i})">
+      <div class="cnm">${nm}</div>
+      <div class="clst">${last||'&#x2014;'}</div>
+      <div class="cph">${ph}</div>
     </div>`;
   }).join('');
 }
 
-function setTab(t, el) { curTab = t; document.querySelectorAll('.tab').forEach(x => x.classList.remove('on')); el.classList.add('on'); applyFilter(); }
-function doSearch(q) { searchQ = q; applyFilter(); }
+function setTab(t,el){tab=t;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));el.classList.add('on');filt();}
+function doSearch(v){q=v;filt();}
 
-async function selectContact(i) {
-  sel = filtered[i]; applyFilter();
-  const nm = sel.fullName || sel.firstName || 'العميل';
-  const ph = sel.wAId || sel.phone || '';
-  const initials = nm.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
-
-  document.getElementById('chatArea').innerHTML = `
-    <div class="chat-head">
-      <div class="chat-avatar">${initials}</div>
+async function pick(i){
+  sel=fil[i];filt();
+  const nm=sel.fullName||sel.firstName||'&#x639;&#x645;&#x64a;&#x644;';
+  const ph=sel.wAId||sel.phone||'';
+  const ini=nm.split(' ').map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
+  document.getElementById('chatArea').innerHTML=`
+    <div class="chat-h">
+      <div class="avtr">${ini}</div>
       <div style="flex:1">
-        <div class="chat-name">${nm}</div>
-        <div class="chat-phone-sm">${ph}</div>
+        <div style="font-size:14px;font-weight:600;color:#111">${nm}</div>
+        <div style="font-size:11px;color:#888">${ph}</div>
       </div>
-      <button class="btn" onclick="loadMessages('${ph}')" style="font-size:11px;padding:4px 8px">↻</button>
+      <button class="btn" onclick="loadM('${ph}')" style="font-size:11px;padding:4px 8px">&#x21bb;</button>
     </div>
-    <div class="messages" id="messages"><div style="text-align:center;padding:20px;color:#999"><span class="spin"></span></div></div>`;
-
-  document.getElementById('replySection').style.display = 'block';
-  document.getElementById('claudeBtn').disabled = true;
-  document.getElementById('summaryBody').innerHTML = '<div style="text-align:center;padding:20px;color:#bbb"><span class="spin"></span><br><br>جاري تحميل الرسائل...</div>';
-
-  await loadMessages(ph);
-
-  // بعد تحميل الرسائل — جهز نص الشات
-  buildChatText(nm);
-  document.getElementById('claudeBtn').disabled = false;
-}
-
-async function loadMessages(ph) {
-  const m = document.getElementById('messages');
-  if (!m) return;
-  try {
-    const r = await fetch(`${BASE}/getMessages/${ph}?pageSize=30&pageNumber=1`, { headers: H });
-    const d = await r.json();
-    curMsgs = d.messages?.items || d.messages || d.items || [];
-    if (!curMsgs.length) { m.innerHTML = '<div style="text-align:center;padding:20px;color:#999">لا توجد رسائل</div>'; return; }
-    m.innerHTML = curMsgs.slice(-15).map(msg => {
-      const isOut = msg.owner === true || msg.type === 'outgoing' || msg.fromMe === true;
-      const txt = msg.text || msg.body || msg.message || '(مرفق)';
-      const op = msg.operatorName || '';
-      const ts = msg.timestamp || msg.created || '';
-      let time = '';
-      if (ts) { const n = parseInt(ts); const dt = new Date(n > 1e10 ? n : n * 1000); time = dt.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); }
-      return `<div class="msg ${isOut ? 'msg-out' : 'msg-in'}">
-        ${isOut && op ? `<div class="msg-sender">${op}</div>` : ''}
-        ${txt}<div class="msg-time">${time}</div>
-      </div>`;
-    }).join('');
-    m.scrollTop = m.scrollHeight;
-  } catch(e) {
-    if (m) m.innerHTML = `<div style="text-align:center;color:#c0392b">خطأ: ${e.message}</div>`;
-  }
-}
-
-function buildChatText(nm) {
-  if (!curMsgs.length) return '';
-  const lines = curMsgs.map(m => {
-    const isOut = m.owner === true || m.type === 'outgoing' || m.fromMe === true;
-    const txt = m.text || m.body || m.message || '(مرفق)';
-    const op = m.operatorName || 'الفريق';
-    const ts = m.timestamp || m.created || '';
-    let time = '';
-    if (ts) { const n = parseInt(ts); const dt = new Date(n > 1e10 ? n : n * 1000); time = dt.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); }
-    return `[${time}] ${isOut ? op + ' (نحن)' : nm + ' (العميل)'}: ${txt}`;
-  }).join('\n');
-
-  const prompt = `أنا مسؤول في شركة NIQAT للدبلومات الهندسية.
-
-هذه المحادثة الكاملة مع العميل "${nm}":
-
-${lines}
-
-المطلوب:
-1. لخص لي المحادثة في 3-4 جمل
-2. ما هو اهتمام العميل وآخر سؤال أو طلب منه؟
-3. ما هي حالته؟ (مهتم / متردد / يحتاج معلومات)
-4. ما النقاط المهمة التي يجب أن أرد عليها؟`;
-
-  document.getElementById('summaryBody').innerHTML = `
-    <div class="copy-box">
-      <div class="copy-box-title">📋 النص الجاهز لكلود — انسخه والصقه في كلود</div>
-      <div class="copy-text" id="promptText">${prompt}</div>
-      <div class="copy-actions">
-        <button class="btn btn-blue" onclick="copyPrompt()" style="flex:1">📋 نسخ النص</button>
-      </div>
-    </div>
-    <div style="background:#fff9e6;border:1px solid #ffe080;border-radius:10px;padding:10px;font-size:11px;color:#7a6000;line-height:1.7">
-      <strong>💡 الخطوات:</strong><br>
-      1. اضغط "نسخ النص" أعلاه<br>
-      2. روح لكلود في تاب تاني<br>
-      3. الصق النص واضغط Enter<br>
-      4. كلود هيلخص ويقترح الرد<br>
-      5. انسخ الرد والصقه في خانة الرد تحت
+    <div class="msgs" id="msgs"><div style="text-align:center;padding:20px;color:#999"><span class="spin"></span></div></div>
+    <div class="bot-area">
+      <div style="font-size:11px;color:#888">&#x634;&#x627;&#x647;&#x62f; &#x627;&#x644;&#x645;&#x644;&#x62e;&#x635; &#x639;&#x644;&#x649; &#x627;&#x644;&#x64a;&#x645;&#x64a;&#x646; &#x648;&#x627;&#x643;&#x62a;&#x628; &#x641;&#x643;&#x631;&#x629; &#x631;&#x62f;&#x643;</div>
     </div>`;
-  return prompt;
+  document.getElementById('repSec').style.display='block';
+  document.getElementById('draftSec').style.display='none';
+  document.getElementById('idea').value='';
+  document.getElementById('sumBody').innerHTML='<div style="text-align:center;padding:20px;color:#888"><span class="spin"></span><br><br>&#x643;&#x644;&#x648;&#x62f; &#x628;&#x64a;&#x62d;&#x644;&#x644;...</div>';
+  await loadM(ph);
+  await sumChat(nm);
 }
 
-function copyPrompt() {
-  const txt = document.getElementById('promptText')?.innerText || '';
-  navigator.clipboard.writeText(txt).then(() => {
-    const btn = document.querySelector('.btn-blue');
-    btn.textContent = '✓ تم النسخ!';
-    btn.style.background = '#e1f5ee';
-    btn.style.color = '#0F6E56';
-    setTimeout(() => { btn.textContent = '📋 نسخ النص'; btn.style.background = ''; btn.style.color = ''; }, 2000);
-  });
+async function loadM(ph){
+  const m=document.getElementById('msgs');
+  if(!m)return;
+  try{
+    const r=await fetch(WB+'/getMessages/'+ph+'?pageSize=30&pageNumber=1',{headers:WH});
+    const d=await r.json();
+    msgs=d.messages?.items||d.messages||d.items||[];
+    if(!msgs.length){m.innerHTML='<div style="text-align:center;padding:20px;color:#999">&#x644;&#x627; &#x62a;&#x648;&#x62c;&#x62f; &#x631;&#x633;&#x627;&#x626;&#x644;</div>';return;}
+    m.innerHTML=msgs.slice(-15).map(msg=>{
+      const isO=msg.owner===true||msg.type==='outgoing'||msg.fromMe===true;
+      const txt=msg.text||msg.body||msg.message||'(&#x645;&#x631;&#x641;&#x642;)';
+      const op=msg.operatorName||'';
+      const ts=msg.timestamp||msg.created||'';
+      let t='';
+      if(ts){const n=parseInt(ts);const dt=new Date(n>1e10?n:n*1000);t=dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}
+      return `<div class="msg ${isO?'out':'in'}">${isO&&op?'<div class="msnd">'+op+'</div>':''}${txt}<div class="mtime">${t}</div></div>`;
+    }).join('');
+    m.scrollTop=m.scrollHeight;
+  }catch(e){if(m)m.innerHTML='<div style="text-align:center;color:#c0392b">&#x62e;&#x637;&#x623;: '+e.message+'</div>';}
 }
 
-function sendToClaudeTab() {
-  const nm = sel?.fullName || sel?.firstName || 'العميل';
-  buildChatText(nm);
-  copyPrompt();
-  window.open('https://claude.ai', '_blank');
+function chatTxt(nm,lim=20){
+  return msgs.slice(-lim).map(m=>{
+    const isO=m.owner===true||m.type==='outgoing'||m.fromMe===true;
+    const txt=m.text||m.body||m.message||'';
+    const op=m.operatorName||'&#x627;&#x644;&#x641;&#x631;&#x64a;&#x642;';
+    const ts=m.timestamp||m.created||'';
+    let t='';
+    if(ts){const n=parseInt(ts);const dt=new Date(n>1e10?n:n*1000);t=dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}
+    return '['+t+'] '+(isO?op+' (&#x646;&#x62d;&#x646;)':nm+' (&#x639;&#x645;&#x64a;&#x644;)')+': '+txt;
+  }).join('
+');
 }
 
-async function sendFinal() {
-  const txt = document.getElementById('finalReply')?.value?.trim();
-  if (!txt) return;
-  const ph = sel?.wAId || sel?.phone || '';
-  document.getElementById('sendStatus').innerHTML = '<div class="status st-load">جاري الإرسال...</div>';
-  try {
-    const r = await fetch(`${BASE}/sendSessionMessage/${ph}`, {
-      method: 'POST', headers: H,
-      body: JSON.stringify({ messageText: txt })
-    });
-    const d = await r.json();
-    if (r.ok && (d.result === true || d.id || d.messageId || d.result === 'success')) {
-      document.getElementById('sendStatus').innerHTML = '<div class="status st-ok">✓ تم الإرسال بنجاح</div>';
-      document.getElementById('finalReply').value = '';
-      setTimeout(() => loadMessages(sel?.wAId || sel?.phone || ''), 1200);
-    } else {
-      document.getElementById('sendStatus').innerHTML = `<div class="status st-err">فشل: ${d.message || d.error || JSON.stringify(d)}</div>`;
-    }
-  } catch(e) {
-    document.getElementById('sendStatus').innerHTML = `<div class="status st-err">خطأ: ${e.message}</div>`;
+async function sumChat(nm){
+  if(!msgs.length){document.getElementById('sumBody').innerHTML='<div class="sum-empty">&#x644;&#x627; &#x62a;&#x648;&#x62c;&#x62f; &#x631;&#x633;&#x627;&#x626;&#x644;</div>';return;}
+  try{
+    const s=await ai('&#x623;&#x646;&#x62a; &#x645;&#x633;&#x627;&#x639;&#x62f; &#x641;&#x631;&#x64a;&#x642; &#x645;&#x628;&#x64a;&#x639;&#x627;&#x62a; NIQAT &#x644;&#x644;&#x62f;&#x628;&#x644;&#x648;&#x645;&#x627;&#x62a; &#x627;&#x644;&#x647;&#x646;&#x62f;&#x633;&#x64a;&#x629;.
+
+&#x627;&#x644;&#x645;&#x62d;&#x627;&#x62f;&#x62b;&#x629; &#x645;&#x639; "'+nm+'":
+'+chatTxt(nm)+'
+
+&#x642;&#x62f;&#x645; &#x62a;&#x62d;&#x644;&#x64a;&#x644;&#x627;&#x64b; &#x645;&#x648;&#x62c;&#x632;&#x627;&#x64b; &#x628;&#x627;&#x644;&#x639;&#x631;&#x628;&#x64a;&#x629;:
+**&#x645;&#x644;&#x62e;&#x635; &#x627;&#x644;&#x634;&#x627;&#x62a;:**
+**&#x627;&#x647;&#x62a;&#x645;&#x627;&#x645; &#x627;&#x644;&#x639;&#x645;&#x64a;&#x644;:**
+**&#x622;&#x62e;&#x631; &#x633;&#x624;&#x627;&#x644;:**
+**&#x62d;&#x627;&#x644;&#x629; &#x627;&#x644;&#x639;&#x645;&#x64a;&#x644;:** (&#x645;&#x647;&#x62a;&#x645; / &#x645;&#x62a;&#x631;&#x62f;&#x62f; / &#x64a;&#x62d;&#x62a;&#x627;&#x62c; &#x645;&#x639;&#x644;&#x648;&#x645;&#x627;&#x62a;)
+**&#x646;&#x642;&#x627;&#x637; &#x644;&#x644;&#x631;&#x62f;:**');
+    document.getElementById('sumBody').innerHTML=s.replace(/**(.*?)**/g,'<div class="stitle">$1</div>').replace(/
+/g,'<br>');
+  }catch(e){
+    document.getElementById('sumBody').innerHTML='<div class="sum-empty" style="color:#c0392b">&#x62e;&#x637;&#x623;: '+e.message+'</div>';
   }
 }
 
-loadContacts();
+async function refSum(){
+  if(!sel)return;
+  document.getElementById('sumBody').innerHTML='<div style="text-align:center;padding:20px;color:#888"><span class="spin"></span><br><br>&#x62c;&#x627;&#x631;&#x64a;...</div>';
+  await sumChat(sel.fullName||sel.firstName||'&#x639;&#x645;&#x64a;&#x644;');
+}
+
+async function genReply(){
+  const idea=document.getElementById('idea')?.value?.trim();
+  if(!idea){alert('&#x627;&#x643;&#x62a;&#x628; &#x641;&#x643;&#x631;&#x629; &#x627;&#x644;&#x631;&#x62f; &#x623;&#x648;&#x644;&#x627;&#x64b;');return;}
+  const nm=sel?.fullName||sel?.firstName||'&#x639;&#x645;&#x64a;&#x644;';
+  const btn=document.getElementById('genBtn');
+  btn.textContent='&#x29d7;...';btn.disabled=true;
+  try{
+    const rep=await ai('&#x623;&#x646;&#x62a; &#x645;&#x633;&#x627;&#x639;&#x62f; NIQAT.
+&#x627;&#x644;&#x645;&#x62d;&#x627;&#x62f;&#x62b;&#x629; &#x645;&#x639; "'+nm+'":
+'+chatTxt(nm,10)+'
+
+&#x641;&#x643;&#x631;&#x629; &#x627;&#x644;&#x631;&#x62f;: "'+idea+'"
+
+&#x627;&#x643;&#x62a;&#x628; &#x631;&#x62f;&#x627;&#x64b; &#x627;&#x62d;&#x62a;&#x631;&#x627;&#x641;&#x64a;&#x627;&#x64b; &#x628;&#x627;&#x644;&#x639;&#x631;&#x628;&#x64a;&#x629; &#x641;&#x642;&#x637; &#x628;&#x62f;&#x648;&#x646; &#x634;&#x631;&#x62d;.');
+    if(rep){
+      document.getElementById('draftSec').style.display='block';
+      document.getElementById('draft').value=rep;
+      document.getElementById('sendSt').innerHTML='';
+      document.getElementById('draft').focus();
+    }
+  }catch(e){alert('&#x62e;&#x637;&#x623;: '+e.message);}
+  btn.textContent='&#x2728; &#x635;&#x64a;&#x63a; &#x627;&#x644;&#x631;&#x62f;';btn.disabled=false;
+}
+
+async function sendIt(){
+  const txt=document.getElementById('draft')?.value?.trim();
+  if(!txt)return;
+  const ph=sel?.wAId||sel?.phone||'';
+  document.getElementById('sendSt').innerHTML='<div class="st st-ld">&#x62c;&#x627;&#x631;&#x64a; &#x627;&#x644;&#x625;&#x631;&#x633;&#x627;&#x644;...</div>';
+  try{
+    const r=await fetch(WB+'/sendSessionMessage/'+ph,{method:'POST',headers:WH,body:JSON.stringify({messageText:txt})});
+    const d=await r.json();
+    if(r.ok&&(d.result===true||d.id||d.messageId||d.result==='success')){
+      document.getElementById('sendSt').innerHTML='<div class="st st-ok">&#x2713; &#x62a;&#x645; &#x627;&#x644;&#x625;&#x631;&#x633;&#x627;&#x644;</div>';
+      document.getElementById('idea').value='';
+      document.getElementById('draftSec').style.display='none';
+      setTimeout(()=>loadM(ph),1200);
+    }else{
+      document.getElementById('sendSt').innerHTML='<div class="st st-err">&#x641;&#x634;&#x644;: '+(d.message||d.error||JSON.stringify(d))+'</div>';
+    }
+  }catch(e){document.getElementById('sendSt').innerHTML='<div class="st st-err">&#x62e;&#x637;&#x623;: '+e.message+'</div>';}
+}
+
+loadC();
 </script>
 </body>
 </html>
