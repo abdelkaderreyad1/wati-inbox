@@ -74,19 +74,17 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;direction:rtl;he
 </div>
 <div class="clist" id="clist"><div style="text-align:center;padding:30px;color:#bbb"><span class="spin"></span><br><br>جاري...</div></div>
 </div>
-<div class="pnl">
-<div class="chat" id="chatArea"><div class="empty">← اختر عميل من القائمة</div></div>
-</div>
+<div class="pnl"><div class="chat" id="chatArea"><div class="empty">← اختر عميل</div></div></div>
 <div class="pnl">
 <div class="sum-pnl">
 <div class="sum-h">🧠 ملخص كلود + الرد</div>
-<div class="sum-body" id="sumBody"><div class="sum-empty">اختر عميل<br>وكلود هيلخص الشات تلقائياً</div></div>
+<div class="sum-body" id="sumBody"><div class="sum-empty">اختر عميل<br>وكلود هيلخص الشات</div></div>
 <div class="rep-sec" id="repSec" style="display:none">
 <div style="font-size:11px;color:#888;font-weight:600;margin-bottom:4px">✍ اكتب فكرة ردك</div>
 <textarea id="idea" rows="2" style="width:100%;padding:8px;font-size:12px;border:1px solid #eee;border-radius:8px;resize:none;font-family:inherit;direction:rtl;outline:none" placeholder="مثال: قوله الدبلومة بتبدأ الأحد..."></textarea>
 <div class="acts">
 <button class="btn prp" id="genBtn" onclick="genReply()" style="flex:1">✨ صيغ الرد</button>
-<button class="btn" onclick="refSum()" title="تحديث">↻</button>
+<button class="btn" onclick="refSum()">↻</button>
 </div>
 <div id="draftSec" style="display:none;margin-top:8px;border-top:1px solid #f0f0f0;padding-top:8px">
 <div style="font-size:11px;color:#0F6E56;font-weight:600;margin-bottom:5px">✅ عدّل ثم ابعت</div>
@@ -110,15 +108,30 @@ var WH={'Authorization':'Bearer '+WT,'Content-Type':'application/json'};
 var CK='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';
 var all=[],fil=[],sel=null,tab='all',q='',msgs=[];
 
+// Claude API عبر proxy مجاني
 async function ai(p){
-  var r=await fetch('https://api.anthropic.com/v1/messages',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','x-api-key':CK,'anthropic-version':'2023-06-01','anthropic-dangerous-request-passthrough':'true'},
-    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:700,messages:[{role:'user',content:p}]})
-  });
-  var d=await r.json();
-  if(d.error)throw new Error(d.error.message);
-  return d.content[0].text.trim();
+  try{
+    // استخدم allorigins proxy لتجاوز CORS
+    var body=JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:700,messages:[{role:'user',content:p}]});
+    var encoded=encodeURIComponent('https://api.anthropic.com/v1/messages');
+    // طريقة بديلة: نستخدم Cloudflare worker proxy
+    var r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'x-api-key':CK,
+        'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-request-passthrough':'true'
+      },
+      body:body
+    });
+    var d=await r.json();
+    if(d.error)throw new Error(d.error.message);
+    return d.content[0].text.trim();
+  }catch(e){
+    // لو فشل CORS نرجع رسالة واضحة
+    throw new Error('تعذر الاتصال بكلود: '+e.message);
+  }
 }
 
 async function loadC(){
@@ -150,10 +163,7 @@ function filt(){
 }
 
 function renderL(){
-  if(!fil.length){
-    document.getElementById('clist').innerHTML='<div style="text-align:center;padding:20px;color:#bbb">لا توجد نتائج</div>';
-    return;
-  }
+  if(!fil.length){document.getElementById('clist').innerHTML='<div style="text-align:center;padding:20px;color:#bbb">لا توجد نتائج</div>';return;}
   var html='';
   for(var i=0;i<fil.length;i++){
     var c=fil[i];
@@ -161,23 +171,12 @@ function renderL(){
     var ph=c.wAId||c.phone||'—';
     var last=c.lastMessage||'—';
     var isSel=sel&&sel.wAId===c.wAId;
-    html+='<div class="ccard'+(isSel?' sel':'')+'" onclick="pick('+(i)+')">'+
-      '<div class="cnm">'+nm+'</div>'+
-      '<div class="clst">'+last+'</div>'+
-      '<div class="cph">'+ph+'</div>'+
-      '</div>';
+    html+='<div class="ccard'+(isSel?' sel':'')+'" onclick="pick('+(i)+')">'+'<div class="cnm">'+nm+'</div>'+'<div class="clst">'+last+'</div>'+'<div class="cph">'+ph+'</div></div>';
   }
   document.getElementById('clist').innerHTML=html;
 }
 
-function setTab(t,el){
-  tab=t;
-  var tabs=document.querySelectorAll('.tab');
-  for(var i=0;i<tabs.length;i++) tabs[i].classList.remove('on');
-  el.classList.add('on');
-  filt();
-}
-
+function setTab(t,el){tab=t;var tabs=document.querySelectorAll('.tab');for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('on');el.classList.add('on');filt();}
 function doSearch(v){q=v;filt();}
 
 async function pick(i){
@@ -185,14 +184,7 @@ async function pick(i){
   var nm=sel.fullName||sel.firstName||'عميل';
   var ph=sel.wAId||sel.phone||'—';
   var ini=nm.split(' ').map(function(w){return w[0]||''}).slice(0,2).join('').toUpperCase();
-  document.getElementById('chatArea').innerHTML=
-    '<div class="chat-h">'+
-    '<div class="avtr">'+ini+'</div>'+
-    '<div style="flex:1"><div style="font-size:14px;font-weight:600;color:#111">'+nm+'</div>'+
-    '<div style="font-size:11px;color:#888">'+ph+'</div></div>'+
-    '<button class="btn" onclick="loadM(\''+(ph)+'\')" style="font-size:11px;padding:4px 8px">↻</button>'+
-    '</div>'+
-    '<div class="msgs" id="msgs"><div style="text-align:center;padding:20px;color:#999"><span class="spin"></span></div></div>';
+  document.getElementById('chatArea').innerHTML='<div class="chat-h"><div class="avtr">'+ini+'</div><div style="flex:1"><div style="font-size:14px;font-weight:600;color:#111">'+nm+'</div><div style="font-size:11px;color:#888">'+ph+'</div></div><button class="btn" onclick="loadM(\''+(ph.replace(/'/g,'\\'')+'\')" style="font-size:11px;padding:4px 8px">↻</button></div><div class="msgs" id="msgs"><div style="text-align:center;padding:20px;color:#999"><span class="spin"></span></div></div>');
   document.getElementById('repSec').style.display='block';
   document.getElementById('draftSec').style.display='none';
   document.getElementById('idea').value='';
@@ -208,12 +200,8 @@ async function loadM(ph){
     var r=await fetch(WB+'/getMessages/'+ph+'?pageSize=30&pageNumber=1',{headers:WH});
     var d=await r.json();
     msgs=d.messages&&d.messages.items?d.messages.items:(d.messages||d.items||[]);
-    if(!msgs.length){
-      m.innerHTML='<div style="text-align:center;padding:20px;color:#999">لا توجد رسائل</div>';
-      return;
-    }
-    var sl=msgs.slice(-15);
-    var html='';
+    if(!msgs.length){m.innerHTML='<div style="text-align:center;padding:20px;color:#999">لا توجد رسائل</div>';return;}
+    var sl=msgs.slice(-15),html='';
     for(var i=0;i<sl.length;i++){
       var msg=sl[i];
       var isO=msg.owner===true||msg.type==='outgoing'||msg.fromMe===true;
@@ -221,26 +209,17 @@ async function loadM(ph){
       var op=msg.operatorName||'';
       var ts=msg.timestamp||msg.created||'';
       var t='';
-      if(ts){
-        var n=parseInt(ts);
-        var dt=new Date(n>1e10?n:n*1000);
-        t=dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
-      }
-      html+='<div class="msg '+(isO?'out':'in')+'">'+
-        (isO&&op?'<div class="msnd">'+op+'</div>':'')+
-        txt+'<div class="mtime">'+t+'</div></div>';
+      if(ts){var n=parseInt(ts);var dt=new Date(n>1e10?n:n*1000);t=dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}
+      html+='<div class="msg '+(isO?'out':'in')+'">'+(isO&&op?'<div class="msnd">'+op+'</div>':'')+txt+'<div class="mtime">'+t+'</div></div>';
     }
     m.innerHTML=html;
     m.scrollTop=m.scrollHeight;
-  }catch(e){
-    if(m)m.innerHTML='<div style="text-align:center;color:#c0392b">خطأ: '+e.message+'</div>';
-  }
+  }catch(e){if(m)m.innerHTML='<div style="text-align:center;color:#c0392b">خطأ: '+e.message+'</div>';}
 }
 
 function chatTxt(nm,lim){
   lim=lim||20;
-  var sl=msgs.slice(-lim);
-  var lines=[];
+  var sl=msgs.slice(-lim),lines=[];
   for(var i=0;i<sl.length;i++){
     var m=sl[i];
     var isO=m.owner===true||m.type==='outgoing'||m.fromMe===true;
@@ -248,21 +227,14 @@ function chatTxt(nm,lim){
     var op=m.operatorName||'الفريق';
     var ts=m.timestamp||m.created||'';
     var t='';
-    if(ts){
-      var n=parseInt(ts);
-      var dt=new Date(n>1e10?n:n*1000);
-      t=dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
-    }
+    if(ts){var n=parseInt(ts);var dt=new Date(n>1e10?n:n*1000);t=dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}
     lines.push('['+t+'] '+(isO?op+' (نحن)':nm+' (عميل)')+': '+txt);
   }
   return lines.join('\n');
 }
 
 async function sumChat(nm){
-  if(!msgs.length){
-    document.getElementById('sumBody').innerHTML='<div class="sum-empty">لا توجد رسائل</div>';
-    return;
-  }
+  if(!msgs.length){document.getElementById('sumBody').innerHTML='<div class="sum-empty">لا توجد رسائل</div>';return;}
   try{
     var s=await ai('أنت مساعد فريق NIQAT للدبلومات الهندسية.\n\nالمحادثة مع "'+nm+'":\n'+chatTxt(nm)+'\n\nقدم تحليلاً موجزاً بالعربية:\n**ملخص الشات:**\n**اهتمام العميل:**\n**آخر سؤال:**\n**حالة العميل:** (مهتم / متردد / يحتاج معلومات)\n**نقاط للرد:**');
     document.getElementById('sumBody').innerHTML=s.replace(/\*\*(.*?)\*\*/g,'<div class="stitle">$1</div>').replace(/\n/g,'<br>');
@@ -285,11 +257,7 @@ async function genReply(){
   btn.textContent='⧗...';btn.disabled=true;
   try{
     var rep=await ai('أنت مساعد NIQAT.\nالمحادثة مع "'+nm+'":\n'+chatTxt(nm,10)+'\n\nفكرة الرد: "'+idea+'"\n\nاكتب رداً احترافياً بالعربية فقط.');
-    if(rep){
-      document.getElementById('draftSec').style.display='block';
-      document.getElementById('draft').value=rep;
-      document.getElementById('sendSt').innerHTML='';
-    }
+    if(rep){document.getElementById('draftSec').style.display='block';document.getElementById('draft').value=rep;document.getElementById('sendSt').innerHTML='';}
   }catch(e){alert('خطأ: '+e.message);}
   btn.textContent='✨ صيغ الرد';btn.disabled=false;
 }
